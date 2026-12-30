@@ -1,5 +1,6 @@
 # Shadow Keep: Cursed Dungeon (3D Stealth & Action)
 
+**Geliştirici:** Firdevs Turgut  
 **Motor & Sürüm:** Unity 6 (Universal Render Pipeline - URP)
 
 ## Proje Hakkında
@@ -13,7 +14,21 @@
 
 ---
 
+## Düşman Sınıfları ve Oyun Dengesi
+
+Her düşman sınıfı `EnemyDataSO` veri kartları ve polimorfik sınıflar üzerinden farklı can, zırh ve saldırı dengesine sahiptir:
+
+| Muhafız Sınıfı | Saldırı Türü | Dayanıklılık | Özel Yetenek |
+| :--- | :--- | :--- | :--- |
+| **Emerald Archer** (Yeşil Okçu) | Uzak Menzil (Ok) | **3 İsabet** (75 HP) | Kendi bölgesinde devriye gezer ve menzile girildiğinde hızlı ok atar. |
+| **Cobalt Warlock** (Mor Büyücü) | Uzak Menzil (Buz Büyüsü) | **3 İsabet** (75 HP) | `FrostBolt` isabet ettiğinde oyuncuyu geçici olarak yavaşlatır. |
+| **Crimson Knight** (Kırmızı Şövalye) | Yakın Dövüş | **10 İsabet** (150 HP + Zırh) | `TakeDamage` override edilerek zırh hasar azaltması uygulanır. |
+
+---
+
 ## Kullandığım Yazılım Mimarisi ve Teknik Özellikler
+
+Eğitim boyunca işlediğimiz temel prensipleri ve performans tekniklerini projemde aşağıdaki modüler yapıyla uyguladım:
 
 | Teknik Kriter | Uygulama Detayı | İlgili Dosyalar |
 | :--- | :--- | :--- |
@@ -28,3 +43,10 @@
 | **Unity Editor Otomasyon Aracı** | Sahne kurulumunun tekrarlanabilir olması için layer, materyal, prefab, NavMesh ve UI yerleşimini kodla kuran özel bir editör aracı geliştirdim. | `Assets/Editor/ShadowKeepBuilder.cs` |
 | **Kalıcı Veri Kaydı (`PlayerPrefs`)** | Oyuncunun elde ettiği en yüksek skoru kaydedip ana menüde gösterdim. | `GameManager.cs`, `MainMenuController.cs` |
 | **UI & Performans Optimizasyonu** | Statik ve dinamik arayüz elemanlarını ayrı `Canvas` katmanlarına böldüm, gereksiz `Raycast Target` işaretlerini kapattım ve `StringBuilder` + `SetText` kullandım. | `PlayerHUD.cs`, `GameManager.cs` |
+
+---
+
+## Kurulum ve Çalıştırma
+1. Projeyi **Unity 6 (URP)** ile açın.
+2. Üst menüden **`Tools > Shadow Keep > Build Project`** seçeneği ile sahne, katman, NavMesh ve UI kurulumunu tek tıkla oluşturun.
+3. **`Assets/Scenes/MainMenuScene`** sahnesinden **`Play`** butonuna basarak oyunu başlatın.
